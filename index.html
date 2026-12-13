@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Cipher Suite</h1>
+<p>Pick a cipher, type a message, and watch it turn into code. Then turn it back.</p>
+<nav class="tabs" role="tablist" aria-label="Choose a cipher">
+<button class="tab" role="tab" id="t-caesar" data-c="caesar"><b>Caesar</b></button>
+<button class="tab" role="tab" id="t-vig" data-c="vig"><b>Vigenère</b></button>
+<button class="tab" role="tab" id="t-affine" data-c="affine"><b>Affine</b></button>
+<button class="tab" role="tab" id="t-hill" data-c="hill"><b>Hill</b></button>
+<button class="tab" role="tab" id="t-feistel" data-c="feistel"><b>Feistel</b></button>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<section class="card">
+<div class="bar">
+<h2 id="cipherTitle">Caesar cipher</h2>
+<div class="seg" role="group" aria-label="Mode">
+<button id="encryptButton">Encrypt</button>
+<button id="decryptButton">Decrypt</button>
+</div>
+</div>
+
+<!-- Message in, result out -->
+<div class="io">
+<div class="box in">
+<label for="message" id="messageLabel">Plaintext</label>
+<textarea id="message" spellcheck="false"></textarea>
+</div>
+<div class="box out">
+<div class="outhead"><span class="lab" id="resultLabel">Ciphertext</span>
+<span class="tools"><button class="mini" id="flipButton">Flip it back</button></span></div>
+<output id="result" aria-live="polite"></output>
+</div>
+</div>
+<p class="note" id="errorText"></p>
+
+<!-- Key controls: one group per cipher. Only the open cipher's group is shown. -->
+<div class="keys">
+
+<div class="keyset" id="keys-caesar">
+<div class="field"><label for="caesarShift">Shift n</label><input type="number" id="caesarShift" min="0" max="25" value="3"></div>
+<div class="field"><button class="btn" id="allShiftsButton">Try all shifts</button></div>
+</div>
+
+<div class="keyset" id="keys-vig">
+<div class="field"><label for="vigKeyword">Keyword</label><input class="txtin" id="vigKeyword" value="LEMON" spellcheck="false" autocomplete="off"></div>
+</div>
+
+<div class="keyset" id="keys-affine">
+<div class="field"><label for="affineA">Multiplier a</label>
+<select id="affineA">
+<option>1</option><option>3</option><option selected>5</option><option>7</option><option>9</option><option>11</option>
+<option>15</option><option>17</option><option>19</option><option>21</option><option>23</option><option>25</option>
+</select></div>
+<div class="field"><label for="affineB">Shift b</label><input type="number" id="affineB" min="0" max="25" value="8"></div>
+</div>
+
+<div class="keyset" id="keys-hill">
+<div class="field"><span class="lab">Key matrix K</span>
+<div class="mgrid">
+<input type="number" id="k00" value="3" aria-label="K row 1 column 1"><input type="number" id="k01" value="3" aria-label="K row 1 column 2">
+<input type="number" id="k10" value="2" aria-label="K row 2 column 1"><input type="number" id="k11" value="5" aria-label="K row 2 column 2">
+</div></div>
+<div class="field"><span class="lab">Key check</span><span class="chip" id="keyCheck"></span></div>
+<div class="field btnrow"><button class="btn" id="randomKeyButton">Random key</button><button class="btn" id="resetKeyButton">Reset</button></div>
+</div>
+
+<div class="keyset" id="keys-feistel">
+<div class="field"><span class="lab">Round keys K1, K2, K3 (0 to 255)</span>
+<div class="rangerow">
+<input type="number" id="round1" min="0" max="255" value="75" aria-label="Round key K1">
+<input type="number" id="round2" min="0" max="255" value="31" aria-label="Round key K2">
+<input type="number" id="round3" min="0" max="255" value="167" aria-label="Round key K3">
+</div></div>
+<div class="field"><button class="btn" id="randomRoundKeysButton">Random keys</button></div>
+</div>
+
+</div>
+
+<!-- The "try all shifts" list -->
+<div class="alpha" id="allShifts"></div>
+</section>
+
+<details class="card" id="math">
+<summary>Show the math</summary>
+<div class="mathbody">
+<!-- 1. The rule -->
+<div><h3>How it works</h3><div id="explanation"></div></div>
+<!-- 2. The rule applied to your message (plus the matrix picture for Hill) -->
+<div id="matrixMath"></div>
+<div><h3 id="stepsTitle">Worked steps</h3><ol id="stepList"></ol></div>
+<!-- 3. The full picture: alphabet strip (or key strip / S-box) -->
+<div class="alpha" id="strip"></div>
+</div>
+</details>
+</main>
+
+<footer class="wrap">Made for the Math 3999 Linear Algebra &amp; Cryptology project. Letters are numbered A = 0 through Z = 25.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

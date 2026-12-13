@@ -1,0 +1,189 @@
+/* style.css: how the Cipher Suite looks */
+
+/* ---------- Colours (change them here) ---------- */
+:root {
+  --ink: #2b1b3d;      
+  --mute: #6b5a7a;     
+  --soft: #f7f2f6;     
+  --line: #ddd3e0;    
+  --accent: #ff8a65;   
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 "DM Sans", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+main.wrap { padding-top: 32px; }
+h1 { margin: 0 0 8px; font: 700 32px/1.1 Unbounded, sans-serif; letter-spacing: -0.03em; }
+h2 { margin: 0; font: 700 22px Unbounded, sans-serif; }
+h3 { margin: 0 0 10px; font-size: 17px; }
+footer.wrap { padding-bottom: 40px; color: var(--mute); font-size: 14px; }
+
+/* ---------- Header and cipher tabs ---------- */
+.hero { padding: 28px 0 24px; background: var(--accent); }
+.hero p { margin: 0 0 18px; }
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.tab {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 16px Unbounded, sans-serif;
+  cursor: pointer;
+}
+.tab[aria-selected=true] { background: var(--ink); color: #fff; }   /* the open tab */
+
+/* ---------- Cards (the main box and "Show the math") ---------- */
+.card { margin-bottom: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; }
+.bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+/* Encrypt / Decrypt switch */
+.seg { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 6px; }
+.seg button {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: 700 15px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+/* ---------- Message box and result box, side by side ---------- */
+.io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.box {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.box label, .box .lab { margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.in { background: var(--soft); }
+.in textarea {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font: 500 20px/1.45 "DM Mono", monospace;
+  resize: none;
+}
+.out { background: var(--accent); border-color: var(--accent); }
+.outhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+#result { font: 500 22px/1.45 "DM Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+#errorText { margin: 8px 0 0; font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+.btn, .mini {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 15px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.mini { padding: 6px 14px; font-size: 14px; }
+
+/* ---------- Key controls (only the open cipher's keys are shown) ---------- */
+.keys { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.keyset { display: none; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; }
+.keyset.show { display: flex; }
+.field label, .field .lab { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.rangerow, .btnrow { display: flex; gap: 8px; }
+input, select {
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 500 17px "DM Mono", monospace;
+}
+input[type=number] { width: 5em; }
+.txtin { width: 14em; text-transform: uppercase; }   /* Vigenère keyword */
+
+/* The Hill key: 2 x 2 boxes between bracket lines */
+.mgrid {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 6px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--mute);
+  border-right: 2px solid var(--mute);
+  border-radius: 6px;
+}
+.mgrid input { width: 3.5em; text-align: center; }
+.chip { display: inline-block; padding: 7px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; }
+.chip.ok { background: #b8f2c9; }    /* green: key works */
+.chip.bad { background: #ffb4a8; }   /* red: key can't be undone */
+
+/* ---------- Alphabet strip and "Try all shifts" list ---------- */
+.alpha { margin-top: 22px; }
+.alpha:empty, #matrixMath:empty { display: none; }
+.alpha .lab { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.scroll { overflow-x: auto; }
+.strip { display: flex; gap: 5px; }
+.cell { min-width: 36px; padding: 5px 0; border-radius: 6px; background: var(--soft); text-align: center; font: 500 15px/1.6 "DM Mono", monospace; }
+.cell b, .cell i { display: block; font-weight: 500; font-style: normal; }
+.cell.on { background: var(--accent); }   /* a letter that's in the message */
+.shifts { margin: 0; padding: 12px 16px; columns: 2; list-style: none; border-radius: 6px; background: var(--soft); font: 15px/1.7 "DM Mono", monospace; }
+
+/* ---------- "Show the math" ---------- */
+details.card { padding: 0; }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  list-style: none;
+  font: 700 18px Unbounded, sans-serif;
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {   /* the round + / − button */
+  content: "+";
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  text-align: center;
+  font: 22px/36px "DM Mono", monospace;
+}
+details[open] summary::after { content: "−"; }
+details[open] summary { border-bottom: 1px solid var(--line); }
+.mathbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px; }
+.mathbody .alpha { margin-top: 0; }
+#explanation p { margin: 0 0 12px; }
+.f { padding: 10px 14px; border-radius: 6px; background: var(--soft); font: 15px/1.7 "DM Mono", monospace; }   /* formula box */
+#stepList { margin: 0; padding-left: 1.4em; font: 15px/1.5 "DM Mono", monospace; }
+#stepList li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+#stepList li:last-child { border: 0; }
+#stepList em { padding: 0 5px; border-radius: 5px; background: var(--accent); font-style: normal; }
+
+/* The Hill matrix picture: K × [7, 4] = [33, 34] ≡ [7, 8] */
+.eq { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 26px; font: 500 18px "DM Mono", monospace; }
+.mat {
+  display: inline-grid;
+  gap: 4px 14px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--mute);
+  border-right: 2px solid var(--mute);
+  border-radius: 6px;
+  text-align: right;
+}
+.vec { position: relative; }
+.veclabel { position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; text-align: center; font-size: 14px; color: var(--mute); }
+.op { font-size: 22px; color: var(--mute); }
+
+/* ---------- Small screens: stack the boxes, wrap the tabs ---------- */
+@media (max-width: 760px) {
+  .tabs { grid-template-columns: repeat(2, 1fr); }
+  .io { grid-template-columns: minmax(0, 1fr); }
+  .box { min-height: 150px; }
+}
