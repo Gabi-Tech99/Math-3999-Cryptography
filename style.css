@@ -22,6 +22,7 @@ footer.wrap { padding-bottom: 40px; color: var(--mute); font-size: 14px; }
 /* ---------- Header and cipher tabs ---------- */
 .hero { padding: 28px 0 24px; background: var(--accent); }
 .hero p { margin: 0 0 18px; }
+.hero .credits { margin-bottom: 10px; font-weight: 700; }   /* course, my name, supervisor */
 .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .tab {
   padding: 12px;
